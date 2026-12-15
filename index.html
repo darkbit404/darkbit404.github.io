@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratyush Kumar Singh</title>
+<meta name="claude:search" content="A one-page portfolio website for a computer vision engineer, styled like a tactical shooter game menu with dark panels, yellow highlights and HUD details. A loading screen with tips opens onto a live camera feed where a detector tracks flying drones, a radar sweeps, and visitors drag a divider or click drones to lock on, over a slowly sweeping radar backdrop. Project cards carry small animated previews: a CCTV loitering alert, an MRI tumor scan and a Siamese face match. A terminal lets visitors browse the sections as files with commands like ls, cd, cat and open. Sections cover experience as missions, projects, a publication, a skills loadout and contact. Also called a gamer-style developer portfolio or CV site.">
+<meta name="description" content="Pratyush Kumar Singh, computer vision engineer at IIT Bombay. Drone detection, auto-labeling and model benchmarking pipelines; first author in IEEE Access on federated learning.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Pratyush Kumar Singh, computer vision engineer">
+<meta property="og:description" content="Drone detection, auto-labeling and model benchmarking pipelines at IIT Bombay. First author in IEEE Access on federated learning.">
+<meta name="theme-color" content="#0b0e10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>{const d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('pks-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noload');if(localStorage.getItem('pks-still'))d.classList.add('still')}catch(e){}}</script>
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Pratyush Kumar Singh",
+  "jobTitle": "Project Research Engineer, Computer Vision",
+  "worksFor": {"@type": "Organization", "name": "IIT Bombay"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology"},
+  "email": "mailto:pratyushksingh2001@gmail.com",
+  "sameAs": [
+    "https://www.linkedin.com/in/prtyshks/",
+    "https://github.com/darkbit404",
+    "https://orcid.org/0009-0002-8509-6920"
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true">
+  <div class="radar-bg">
+    <div class="rb-sweep"></div>
+    <i class="rb-blip" style="left:25.89%;top:40.26%;animation-delay:-1.89s"></i>
+    <i class="rb-blip" style="left:18.62%;top:69.61%;animation-delay:-3.39s"></i>
+    <i class="rb-blip" style="left:41.55%;top:68.13%;animation-delay:-4.31s"></i>
+    <i class="rb-blip" style="left:43.5%;top:38.74%;animation-delay:-.83s"></i>
+    <i class="rb-blip" style="left:35.15%;top:52.09%;animation-delay:-2.72s"></i>
+    <i class="rb-blip" style="left:63.75%;top:73.82%;animation-delay:-5.83s"></i>
+  </div>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld">
+    <p class="kick">Loading profile</p>
+    <p class="ld-title">Pratyush Kumar Singh</p>
+    <p class="ld-sub">Computer vision engineer</p>
+    <div class="ld-track">
+      <div class="ld-dr" id="ldDrone"><svg viewBox="-60 -24 120 48" width="54" height="22"><use href="#quad" x="-60" y="-24" width="120" height="48"/></svg></div>
+      <div class="ld-bar"><i id="ldFill"></i></div>
+    </div>
+    <p class="ld-stat"><span id="ldMsg">Loading frames</span><b id="ldPct">0%</b></p>
+  </div>
+  <p class="ld-tip"><span class="chip">Tip</span><span id="ldTip">Drag the divider in the live feed to compare raw frames with detections.</span></p>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11V29L20 38 4 29V11Z"/><text x="20" y="24.5" text-anchor="middle">PKS</text></svg>
+      <span>Pratyush Kumar Singh</span>
+    </a>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#terminal">Terminal</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publication">Publication</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="resume.pdf">Resume</a>
+    </nav>
+    <p class="clock" aria-hidden="true"><i></i><span id="clock">Mumbai</span></p>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="intro" data-file="about.txt">
+      <div class="pcard rise">
+        <svg class="emb big" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11V29L20 38 4 29V11Z"/><text x="20" y="24.5" text-anchor="middle">PKS</text></svg>
+        <div>
+          <p class="callsign">darkbit404</p>
+          <p class="rank" id="role">Computer vision engineer · IIT Bombay</p>
+        </div>
+      </div>
+      <h1 class="rise" style="--d:.08s">Pratyush Kumar Singh</h1>
+      <p class="lead rise" style="--d:.16s">I build the detection, data-labeling and evaluation pipelines behind drone detection for a DRDO anti-swarm interceptor. Before that I shipped micron-precision visual inspection for manufacturing, and I published research on federated learning. I'm now going deeper into deep learning and LLM systems.</p>
+      <div class="cta rise" style="--d:.24s">
+        <a class="deploy" href="#experience" aria-label="Deploy: go to experience">Deploy<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6 3 10.5Z"/></svg></a>
+        <a class="ghost" href="resume.pdf">Resume (PDF)</a>
+      </div>
+      <ul class="links rise" style="--d:.32s">
+        <li><a href="https://github.com/darkbit404">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/prtyshks/">LinkedIn</a></li>
+        <li><a href="mailto:pratyushksingh2001@gmail.com">Email</a></li>
+      </ul>
+      <a class="cue rise" style="--d:.4s" href="#terminal"><span class="cue-line" aria-hidden="true"></span>Scroll to explore</a>
+    </div>
+
+    <figure class="scene-wrap rise" style="--d:.2s">
+      <div class="feedbox">
+      <svg class="scene" id="svg" viewBox="0 0 600 450" role="img" aria-labelledby="sceneTitle">
+        <title id="sceneTitle">Animated camera feed: three drones fly across a dusk sky while a detector draws a box and a track number around each one and a radar sweeps for them</title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#151c24"/>
+            <stop offset="1" stop-color="#9a8678"/>
+          </linearGradient>
+          <radialGradient id="sun">
+            <stop offset="0" stop-color="#ffc98f" stop-opacity=".8"/>
+            <stop offset=".3" stop-color="#f2a66a" stop-opacity=".36"/>
+            <stop offset="1" stop-color="#f2a66a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffc531" stop-opacity="0"/>
+            <stop offset=".85" stop-color="#ffc531" stop-opacity=".09"/>
+            <stop offset="1" stop-color="#ffc531" stop-opacity=".3"/>
+          </linearGradient>
+          <linearGradient id="edgeG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffc531" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#ffc531" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#ffc531" fill-opacity=".08"/></pattern>
+          <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffc531" stop-opacity="0"/>
+            <stop offset="1" stop-color="#ffc531" stop-opacity=".42"/>
+          </linearGradient>
+          <clipPath id="frame"><rect width="600" height="450"/></clipPath>
+          <clipPath id="detClip"><rect id="detRect" x="0" y="0" width="600" height="450"/></clipPath>
+          <symbol id="quad" viewBox="-60 -24 120 48">
+            <ellipse cx="-42.5" cy="-10" rx="16" ry="2.6" fill="#c3ccd3" opacity=".55"><animate attributeName="rx" values="16;7;16" dur=".14s" repeatCount="indefinite"/></ellipse>
+            <ellipse cx="42.5" cy="-10" rx="16" ry="2.6" fill="#c3ccd3" opacity=".55"><animate attributeName="rx" values="7;16;7" dur=".14s" repeatCount="indefinite"/></ellipse>
+            <rect x="-44" y="-9" width="3" height="8" style="fill:var(--dk,#0d1116)"/>
+            <rect x="41" y="-9" width="3" height="8" style="fill:var(--dk,#0d1116)"/>
+            <rect x="-46" y="-3" width="92" height="5" rx="2.5" style="fill:var(--dk,#0d1116)"/>
+            <path d="M-10 6 L-16 16 M10 6 L16 16" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--dk,#0d1116)"/>
+            <rect x="-16" y="-10" width="32" height="17" rx="6" style="fill:var(--bd,#151b21)"/>
+            <rect x="-13" y="-10" width="26" height="3" rx="1.5" style="fill:var(--hl,#46525d)"/>
+            <circle cx="0" cy="10" r="3.6" style="fill:var(--dk,#0d1116)"/>
+            <circle cx="10" cy="-2" r="1.7" fill="#ff5a36"/>
+          </symbol>
+        </defs>
+        <g clip-path="url(#frame)">
+          <rect width="600" height="450" fill="url(#sky)"/>
+          <g id="L0"><circle cx="470" cy="372" r="200" fill="url(#sun)"/></g>
+          <g id="L1"><path d="M-40 352 C30 330 110 340 180 334 S320 316 400 334 S530 326 640 332 V470 H-40Z" fill="#646a6f"/></g>
+          <g id="L2"><path d="M-40 392 C50 368 150 390 250 378 S420 368 500 386 S590 376 640 380 V470 H-40Z" fill="#30353a"/></g>
+          <g id="L3"><path d="M-40 424 C100 414 250 428 380 418 S540 420 640 414 V470 H-40Z" fill="#1a1e22"/></g>
+
+          <g opacity=".8"><g id="d2" transform="translate(470 274) scale(.5)"><use href="#quad" x="-60" y="-24" width="120" height="48"/></g></g>
+          <g id="d1" transform="translate(157 224) scale(.79)"><use href="#quad" x="-60" y="-24" width="120" height="48"/></g>
+          <g id="d0" transform="translate(375 150) scale(1.25)"><use href="#quad" x="-60" y="-24" width="120" height="48"/></g>
+
+          <g clip-path="url(#detClip)">
+            <rect width="600" height="450" fill="#ffc531" opacity=".06"/>
+            <rect width="600" height="450" fill="url(#scanlines)"/>
+            <rect id="edge" x="600" y="0" width="80" height="450" fill="url(#edgeG)"/>
+            <rect id="scan" class="ctl" x="0" y="-200" width="600" height="140" fill="url(#scanG)"/>
+            <polyline class="trail" id="tr0" points=""/>
+            <polyline class="trail" id="tr1" points=""/>
+            <polyline class="trail" id="tr2" points=""/>
+            <g class="bx" id="bx2"><rect class="bb" id="bb2" x="435.3" y="262.2" width="69.5" height="25.3"/><rect class="tag" id="tg2" x="434.3" y="244.2" width="64" height="18"/><text class="tt f2" id="tt2" x="440.3" y="257">drone #3</text></g>
+            <g class="bx" id="bx1"><rect class="bb" id="bb1" x="104.4" y="207.7" width="105.2" height="35.3"/><rect class="tag" id="tg1" x="103.4" y="187.7" width="70" height="20"/><text class="tt f1" id="tt1" x="109.4" y="202">drone #2</text></g>
+            <g class="bx" id="bx0"><rect class="bb" id="bb0" x="294.1" y="126.5" width="161.8" height="51.3"/><rect class="tag" id="tg0" x="293.1" y="104.5" width="80" height="22"/><text class="tt f0" id="tt0" x="299.1" y="120">drone #1</text></g>
+          </g>
+
+          <g id="lockG" class="ctl" opacity="0">
+            <path class="aim" id="aim" d=""/>
+            <circle class="lockc" id="lockC" r="30"/>
+          </g>
+          <g id="hm" class="ctl" opacity="0"><path d="M-11 -11 L-4 -4 M11 -11 L4 -4 M-11 11 L-4 4 M11 11 L4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+          <text class="pop ctl" id="pop" text-anchor="middle" opacity="0">+1 LOCK</text>
+
+          <g class="radar ctl" id="radar" transform="translate(516 350)">
+            <circle r="48" fill="#0b0e10" fill-opacity=".62" stroke="#fff" stroke-opacity=".35"/>
+            <circle class="ring" r="32"/>
+            <circle class="ring" r="16"/>
+            <path class="ring" d="M-48 0H48M0 -48V48"/>
+            <path d="M0 0 L-27.5 -39.3 M0 0 L27.5 -39.3" fill="none" stroke="#ffc531" stroke-opacity=".4" stroke-dasharray="2 3"/>
+            <g id="sweep"><path d="M0 0 L0 -48 A48 48 0 0 1 33.9 -33.9 Z" fill="url(#sweepG)"/><path d="M0 0 L33.9 -33.9" stroke="#ffc531" stroke-opacity=".85" stroke-width="1.5"/></g>
+            <circle class="blip" id="rb0" r="3.4"/>
+            <circle class="blip" id="rb1" r="3"/>
+            <circle class="blip" id="rb2" r="2.6"/>
+            <path d="M0 -5 L4 4 L0 2 L-4 4Z" fill="#fff"/>
+          </g>
+
+          <g class="hud">
+            <circle cx="44" cy="46" r="4" fill="#ff5a36"/>
+            <circle cx="44" cy="46" r="4" fill="none" stroke="#ff5a36" stroke-width="1.5"><animate attributeName="r" values="4;12" dur="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur="1.6s" repeatCount="indefinite"/></circle>
+            <text x="56" y="50.5">CAM 01 · LIVE</text>
+            <g class="feed hud-x ctl">
+              <text id="f0" x="556" y="50.5" text-anchor="end"></text>
+              <text id="f1" x="556" y="69" text-anchor="end"></text>
+              <text id="f2" x="556" y="87.5" text-anchor="end"></text>
+            </g>
+            <text class="ctl" id="trk" x="44" y="414">TRACKS 0 · LOCKS 0</text>
+            <text class="hud-x ctl" id="fps" x="556" y="418" text-anchor="end">60 FPS</text>
+          </g>
+
+          <g class="ctl">
+            <text class="dl" id="lRaw" x="588" y="382" text-anchor="end">RAW FEED</text>
+            <text class="dl" id="lDet" x="612" y="382">DETECTOR</text>
+            <line id="divLine" x1="600" y1="0" x2="600" y2="450" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+            <g class="knob" id="knob" transform="translate(600 225)">
+              <circle r="17" fill="#0b0e10" fill-opacity=".85" stroke="#ffc531" stroke-width="2"/>
+              <path d="M-4 -5 L-9 0 L-4 5 M4 -5 L9 0 L4 5" fill="none" stroke="#ffc531" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+
+          <path d="M26 62 V26 H62 M538 26 H574 V62 M574 388 V424 H538 M62 424 H26 V388" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="square"/>
+        </g>
+      </svg>
+      </div>
+      <input type="range" id="split" class="sr" min="0" max="100" value="42" aria-label="Divider between the raw camera feed and the detector output">
+      <figcaption class="hint"><span class="chip">Tip</span><span id="hintText">Drag the divider to compare the raw feed with detections. Click a drone to lock on.</span><button type="button" class="motion" id="motion">Pause animation</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt term-band" id="terminal">
+  <div class="wrap">
+    <div class="sh reveal"><p class="kick">Console</p><h2>Terminal</h2></div>
+    <p class="term-lede reveal">Browse this site as a folder of files. Every section is a file: list them with <code>ls</code>, read one with <code>cat</code> and jump to it on the page with <code>open</code>.</p>
+    <div class="term-grid">
+      <div class="term reveal" id="term">
+        <div class="term-bar" aria-hidden="true"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title" id="termTitle">guest@pks: ~</span><span class="term-tag">tty1</span></div>
+        <div class="term-scroll" id="termScroll">
+          <div class="term-out" id="termOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="term-row" id="termForm" autocomplete="off">
+            <label class="sr" for="termIn">Terminal command</label>
+            <span class="term-ps" id="termPs" aria-hidden="true"><span class="tu">guest@pks</span>:<span class="tp">~</span>$</span>
+            <input class="term-in" id="termIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="termKeys">
+          </form>
+        </div>
+      </div>
+      <aside class="term-side reveal" aria-label="Terminal shortcuts">
+        <div>
+          <p class="sub">Quick commands</p>
+          <div class="qc-list" id="termChips">
+            <button type="button" class="qc" data-cmd="help">help</button>
+            <button type="button" class="qc" data-cmd="ls">ls</button>
+            <button type="button" class="qc" data-cmd="tree">tree</button>
+            <button type="button" class="qc" data-cmd="cat about.txt">cat about.txt</button>
+            <button type="button" class="qc" data-cmd="ls projects">ls projects</button>
+            <button type="button" class="qc" data-cmd="open experience">open experience</button>
+            <button type="button" class="qc" data-cmd="grep yolo">grep yolo</button>
+            <button type="button" class="qc" data-cmd="cat contact.txt">cat contact.txt</button>
+          </div>
+        </div>
+        <div class="keys-block">
+          <p class="sub">Keys</p>
+          <dl class="keys" id="termKeys">
+            <dt><kbd>Tab</kbd></dt><dd>Complete a name</dd>
+            <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Earlier commands</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Clear the line</dd>
+            <dt><kbd>Ctrl</kbd> <kbd>L</kbd></dt><dd>Clear the screen</dd>
+            <dt><kbd>PgUp</kbd> <kbd>PgDn</kbd></dt><dd>Scroll the output</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sh reveal"><p class="kick">Campaign</p><h2>Experience</h2></div>
+
+    <article class="panel mission reveal" data-file="experience/iit-bombay.md">
+      <div class="m-top">
+        <span class="status live"><i></i>Active</span>
+        <p class="m-when">Feb 2026 to present · Mumbai, India</p>
+      </div>
+      <div class="m-grid">
+        <div>
+          <h3>Project Research Engineer, Computer Vision</h3>
+          <p class="org">IIT Bombay, Anti-Swarm Interceptor project (DRDO)</p>
+          <p class="sub">Objectives</p>
+          <ul class="obj">
+            <li>Designed and built an iterative auto-labeling pipeline in which a YOLO26-L detector labels images in batches and people verify the results.</li>
+            <li>Built an end-to-end benchmarking pipeline that evaluates drone-detection models across architectures on mAP, confusion matrices and latency, replacing ad-hoc manual evaluation with a single CLI command.</li>
+          </ul>
+        </div>
+        <div class="figs">
+          <p class="fig"><b data-count="500" data-suf="K+">500K+</b><span>Images labeled</span></p>
+          <p class="fig"><b data-count="85" data-suf="%">85%</b><span>Less labeling time</span></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel mission reveal" data-file="experience/aimxl.md">
+      <div class="m-top">
+        <span class="status done"><i></i>Complete</span>
+        <p class="m-when">Jun 2025 to Oct 2025 · Chennai, India</p>
+      </div>
+      <div class="m-grid">
+        <div>
+          <h3>SDE R&amp;D, Computer Vision</h3>
+          <p class="org">AIMXL Technologies, high-precision quality assurance systems. Promoted from SDE Intern.</p>
+          <p class="sub">Objectives</p>
+          <ul class="obj">
+            <li>Built a computer vision pipeline that automates dimensional verification of mechanical components with 90% accuracy, cutting human intervention by 50%.</li>
+            <li>Developed and deployed the measurement algorithms, including image stacking, rotation correction with the probabilistic Hough transform and the full preprocessing pipeline. Collected and analyzed data on site to validate and refine the system.</li>
+          </ul>
+        </div>
+        <div class="figs">
+          <p class="fig"><b data-count="30" data-suf="&nbsp;µm">30&nbsp;µm</b><span>Measurement precision</span></p>
+          <p class="fig"><b data-count="2000" data-sep>2,000</b><span>Parts inspected a day</span></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <div class="sh reveal"><p class="kick">Operations</p><h2>Projects</h2></div>
+    <div class="cards">
+      <article class="card reveal" data-file="projects/suspicious-activity.md">
+        <svg class="viz" viewBox="0 0 320 160" aria-hidden="true" focusable="false">
+          <rect class="v-bg" width="320" height="160"/>
+          <path class="v-grid" d="M0 32H320M0 64H320M0 96H320M0 128H320M64 0V160M128 0V160M192 0V160M256 0V160"/>
+          <path class="v-bld" d="M14 96V52H70V96M84 96V36H156V96M170 96V58H226V96M240 96V44H306V96"/>
+          <path class="v-win" d="M24 62h10M44 62h10M24 74h10M44 74h10M96 48h12M120 48h12M96 62h12M120 62h12M96 76h12M120 76h12M180 68h10M202 68h10M250 54h12M276 54h12M250 68h12M276 68h12"/>
+          <rect class="v-floor" y="96" width="320" height="34"/>
+          <path class="v-tile" d="M40 96 24 130M104 96 96 130M160 96V130M216 96 224 130M280 96 296 130"/>
+          <g transform="translate(0 104) scale(0.7)"><g class="vw" style="--xs:86px;--x0:-40px;--x1:500px;animation-duration:14s;animation-delay:-3s"><g class="vp"><circle cx="0" cy="-30" r="4.5"/><rect x="-5" y="-24.5" width="10" height="14" rx="3.5"/><path class="vl" d="M-2.5 -11V0"/><path class="vl vl2" d="M2.5 -11V0"/></g><rect class="vbx" x="-10" y="-37" width="20" height="39"/></g></g>
+          <g transform="translate(0 108) scale(0.82)"><g class="vw" style="--xs:329px;--x0:415px;--x1:-40px;animation-duration:12s;animation-delay:-1s"><g class="vp"><circle cx="0" cy="-30" r="4.5"/><rect x="-5" y="-24.5" width="10" height="14" rx="3.5"/><path class="vl" d="M-2.5 -11V0"/><path class="vl vl2" d="M2.5 -11V0"/></g><rect class="vbx" x="-10" y="-37" width="20" height="39"/></g></g>
+          <g transform="translate(212 113) scale(.92)"><g class="vlo"><g class="vp"><circle cx="0" cy="-30" r="4.5"/><rect x="-5" y="-24.5" width="10" height="14" rx="3.5"/><path class="vl" d="M-2.5 -11V0"/><path class="vl vl2" d="M2.5 -11V0"/></g><rect class="vbx vbx-ok" x="-10" y="-37" width="20" height="39"/><g class="val"><rect class="v-alb" x="-11" y="-38" width="22" height="41"/><rect class="v-alt" x="-11" y="-49" width="33" height="11"/><text class="v-altt" x="-8.5" y="-40.9">ALERT</text></g></g></g>
+          <g transform="translate(0 118) scale(1)"><g class="vw" style="--xs:120px;--x0:340px;--x1:-30px;animation-duration:10s;animation-delay:-7s"><g class="vp"><circle cx="0" cy="-30" r="4.5"/><rect x="-5" y="-24.5" width="10" height="14" rx="3.5"/><path class="vl" d="M-2.5 -11V0"/><path class="vl vl2" d="M2.5 -11V0"/></g><rect class="vbx" x="-10" y="-37" width="20" height="39"/></g></g>
+          <g transform="translate(0 121) scale(1.05)"><g class="vw" style="--xs:29px;--x0:-30px;--x1:330px;animation-duration:9s;animation-delay:-5s"><g class="vp"><circle cx="0" cy="-30" r="4.5"/><rect x="-5" y="-24.5" width="10" height="14" rx="3.5"/><path class="vl" d="M-2.5 -11V0"/><path class="vl vl2" d="M2.5 -11V0"/></g><rect class="vbx" x="-10" y="-37" width="20" height="39"/></g></g>
+          <path class="v-sep" d="M0 130H320"/>
+          <text class="v-lbl" x="10" y="16">CAM 07 · PLAZA</text>
+          <text class="v-lbl" x="297" y="16" text-anchor="end">REC</text>
+          <circle class="v-rec" cx="305" cy="12.8" r="3"/>
+          <text class="v-lbl" x="10" y="149">30 CLIENTS · NON-IID</text>
+          <g class="v-bars"><rect x="134.00" y="142" width="4" height="12" style="animation-delay:0.00s"/><rect x="139.95" y="148" width="4" height="6" style="animation-delay:0.06s"/><rect x="145.90" y="138" width="4" height="16" style="animation-delay:0.12s"/><rect x="151.85" y="145" width="4" height="9" style="animation-delay:0.18s"/><rect x="157.80" y="140" width="4" height="14" style="animation-delay:0.24s"/><rect x="163.75" y="149" width="4" height="5" style="animation-delay:0.30s"/><rect x="169.70" y="143" width="4" height="11" style="animation-delay:0.36s"/><rect x="175.65" y="136" width="4" height="18" style="animation-delay:0.42s"/><rect x="181.60" y="147" width="4" height="7" style="animation-delay:0.48s"/><rect x="187.55" y="141" width="4" height="13" style="animation-delay:0.54s"/><rect x="193.50" y="144" width="4" height="10" style="animation-delay:0.60s"/><rect x="199.45" y="150" width="4" height="4" style="animation-delay:0.66s"/><rect x="205.40" y="139" width="4" height="15" style="animation-delay:0.72s"/><rect x="211.35" y="146" width="4" height="8" style="animation-delay:0.78s"/><rect x="217.30" y="137" width="4" height="17" style="animation-delay:0.84s"/><rect x="223.25" y="148" width="4" height="6" style="animation-delay:0.90s"/><rect x="229.20" y="142" width="4" height="12" style="animation-delay:0.96s"/><rect x="235.15" y="145" width="4" height="9" style="animation-delay:1.02s"/><rect x="241.10" y="138" width="4" height="16" style="animation-delay:1.08s"/><rect x="247.05" y="149" width="4" height="5" style="animation-delay:1.14s"/><rect x="253.00" y="140" width="4" height="14" style="animation-delay:1.20s"/><rect x="258.95" y="143" width="4" height="11" style="animation-delay:1.26s"/><rect x="264.90" y="147" width="4" height="7" style="animation-delay:1.32s"/><rect x="270.85" y="136" width="4" height="18" style="animation-delay:1.38s"/><rect x="276.80" y="144" width="4" height="10" style="animation-delay:1.44s"/><rect x="282.75" y="141" width="4" height="13" style="animation-delay:1.50s"/><rect x="288.70" y="148" width="4" height="6" style="animation-delay:1.56s"/><rect x="294.65" y="139" width="4" height="15" style="animation-delay:1.62s"/><rect x="300.60" y="145" width="4" height="9" style="animation-delay:1.68s"/><rect x="306.55" y="142" width="4" height="12" style="animation-delay:1.74s"/></g>
+        </svg>
+        <p class="fig"><b data-count="0.81" data-dec="2">0.81</b><span>Test accuracy, 30 clients</span></p>
+        <h3>Suspicious activity detection in public places</h3>
+        <p>Detects suspicious activity in public places with a model trained across 30 simulated federated clients, each holding differently distributed (non-IID) data, as real deployments would.</p>
+        <ul class="tags"><li>Federated learning</li><li>Non-IID data</li><li>Computer vision</li></ul>
+      </article>
+      <article class="card reveal" data-file="projects/brain-tumor.md">
+        <svg class="viz" viewBox="0 0 320 160" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="vBrain" cx=".5" cy=".46" r=".56"><stop offset="0" stop-color="#9aa2a8"/><stop offset=".7" stop-color="#626b72"/><stop offset="1" stop-color="#394146"/></radialGradient>
+            <radialGradient id="vTum"><stop offset="0" stop-color="#f6f1e2"/><stop offset=".55" stop-color="#ddd5bf"/><stop offset="1" stop-color="#ddd5bf" stop-opacity="0"/></radialGradient>
+            <linearGradient id="vScanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc531" stop-opacity="0"/><stop offset="1" stop-color="#ffc531" stop-opacity=".32"/></linearGradient>
+            <clipPath id="vSkull"><ellipse cx="92" cy="86" rx="54" ry="62"/></clipPath>
+          </defs>
+          <rect class="v-bg" width="320" height="160"/>
+          <path class="v-grid" d="M0 32H320M0 64H320M0 96H320M0 128H320M64 0V160M128 0V160M192 0V160M256 0V160"/>
+          <ellipse class="v-skull" cx="92" cy="86" rx="59" ry="67"/>
+          <ellipse cx="92" cy="86" rx="54" ry="62" fill="url(#vBrain)"/>
+          <g class="v-gyri"><path d="M50 66c8-5 13 3 20-1s9-9 16-4M46 90c8 4 14-4 21 1s11 8 17 2M52 116c8-2 12 6 19 2s10-8 16-3M60 44c6 4 12-2 18 2s6 6 10 4M62 134c6-3 10 3 16 0"/><path transform="matrix(-1 0 0 1 184 0)" d="M50 66c8-5 13 3 20-1s9-9 16-4M46 90c8 4 14-4 21 1s11 8 17 2M52 116c8-2 12 6 19 2s10-8 16-3M60 44c6 4 12-2 18 2s6 6 10 4M62 134c6-3 10 3 16 0"/></g>
+          <path class="v-mid" d="M92 26c-2 20 2 40 0 60s2 40 0 60"/>
+          <path class="v-vent" d="M85 74c-7 6-8 18-2 26M99 74c7 6 8 18 2 26"/>
+          <circle cx="117" cy="60" r="12" fill="url(#vTum)"/>
+          <circle class="v-seg" cx="117" cy="60" r="8.5"/>
+          <g clip-path="url(#vSkull)"><g class="v-scan"><rect x="30" y="-24" width="124" height="24" fill="url(#vScanG)"/><path class="v-scanl" d="M30 0H154"/></g></g>
+          <g class="v-det"><rect class="v-box" x="102" y="45" width="30" height="30"/><rect class="v-tag" x="102" y="34" width="38" height="11"/><text class="v-tagt" x="104.5" y="42.3">TUMOR</text></g>
+          <text class="v-lbl" x="10" y="16">MRI · AXIAL</text>
+          <path class="v-link" d="M212 115 256 51M234 115 256 51M256 115V51M278 115 256 51M300 115 256 51"/>
+          <path class="v-srv" d="M256 25 267.3 31.5V44.5L256 51 244.7 44.5V31.5Z"/>
+          <text class="v-sig" x="256" y="42.3" text-anchor="middle">Σ</text>
+          <text class="v-lbl" x="273" y="41">GLOBAL</text>
+          <rect class="v-cli" x="205" y="115" width="14" height="14"/><path class="v-plus" d="M212 118.5v7M208.5 122h7"/><rect class="v-cli" x="227" y="115" width="14" height="14"/><path class="v-plus" d="M234 118.5v7M230.5 122h7"/><rect class="v-cli" x="249" y="115" width="14" height="14"/><path class="v-plus" d="M256 118.5v7M252.5 122h7"/><rect class="v-cli" x="271" y="115" width="14" height="14"/><path class="v-plus" d="M278 118.5v7M274.5 122h7"/><rect class="v-cli" x="293" y="115" width="14" height="14"/><path class="v-plus" d="M300 118.5v7M296.5 122h7"/>
+          <circle class="v-up" cx="212" cy="115" r="2.6" style="--dx:44px;--dy:-64px;animation-delay:0.00s"/><circle class="v-up" cx="234" cy="115" r="2.6" style="--dx:22px;--dy:-64px;animation-delay:0.12s"/><circle class="v-up" cx="256" cy="115" r="2.6" style="--dx:0px;--dy:-64px;animation-delay:0.24s"/><circle class="v-up" cx="278" cy="115" r="2.6" style="--dx:-22px;--dy:-64px;animation-delay:0.36s"/><circle class="v-up" cx="300" cy="115" r="2.6" style="--dx:-44px;--dy:-64px;animation-delay:0.48s"/>
+          <circle class="v-dn" cx="256" cy="51" r="2.6" style="--dx:-44px;--dy:64px"/><circle class="v-dn" cx="256" cy="51" r="2.6" style="--dx:-22px;--dy:64px"/><circle class="v-dn" cx="256" cy="51" r="2.6" style="--dx:0px;--dy:64px"/><circle class="v-dn" cx="256" cy="51" r="2.6" style="--dx:22px;--dy:64px"/><circle class="v-dn" cx="256" cy="51" r="2.6" style="--dx:44px;--dy:64px"/>
+          <text class="v-lbl" x="256" y="148" text-anchor="middle">5 CLIENTS</text>
+        </svg>
+        <p class="fig"><b data-count="5">5</b><span>Federated clients</span></p>
+        <h3>Brain tumor recognition and detection</h3>
+        <p>A computer vision pipeline that recognizes and detects brain tumors, trained in a simulated decentralized setup with five participating clients.</p>
+        <ul class="tags"><li>Federated learning</li><li>Medical imaging</li></ul>
+      </article>
+      <article class="card reveal" data-file="projects/face-verification.md">
+        <svg class="viz" viewBox="0 0 320 160" aria-hidden="true" focusable="false">
+          <rect class="v-bg" width="320" height="160"/>
+          <path class="v-grid" d="M0 32H320M0 64H320M0 96H320M0 128H320M64 0V160M128 0V160M192 0V160M256 0V160"/>
+          <text class="v-lbl" x="10" y="16">SIAMESE · L1</text>
+          <rect class="v-ff" x="12" y="24" width="46" height="46"/>
+          <rect class="v-ff" x="12" y="92" width="46" height="46"/>
+          <svg x="12" y="24" width="46" height="46" viewBox="12 24 46 46"><g><path class="v-body" d="M17 70c1-10 9-15 18-15s17 5 18 15Z"/><circle class="v-head" cx="35" cy="43" r="9"/><path class="v-hairA" d="M26.5 41.5c-.5-7.5 3.5-11.5 8.5-11.5s9 4 8.5 11.5c-2-3.6-5-5.3-8.5-5.3s-6.5 1.7-8.5 5.3Z"/></g></svg>
+          <svg x="12" y="92" width="46" height="46" viewBox="12 24 46 46"><g class="v-fA2"><path class="v-body" d="M17 70c1-10 9-15 18-15s17 5 18 15Z"/><g transform="rotate(-7 35 43)"><circle class="v-head" cx="35" cy="43" r="9"/><path class="v-hairA" d="M26.5 41.5c-.5-7.5 3.5-11.5 8.5-11.5s9 4 8.5 11.5c-2-3.6-5-5.3-8.5-5.3s-6.5 1.7-8.5 5.3Z"/></g></g><g class="v-fB"><path class="v-body" d="M17 70c1-10 9-15 18-15s17 5 18 15Z"/><path class="v-hairB" d="M25 46c-1.5-10 3.5-16 10-16s11.5 6 10 16l-1 9h-3.5l.5-9.5c-.5-4.5-3-6.5-6-6.5s-5.5 2-6 6.5l.5 9.5H26Z"/><circle class="v-head" cx="35" cy="44" r="8.6"/><path class="v-hairB" d="M26.4 42c.6-5.6 4-8.6 8.6-8.6s8 3 8.6 8.6c-2.6-2.4-5.4-3.4-8.6-3.4s-6 1-8.6 3.4Z"/><circle class="v-glass" cx="31.4" cy="44.6" r="2.7"/><circle class="v-glass" cx="38.6" cy="44.6" r="2.7"/><path class="v-glass" d="M34.1 44.6h1.8"/></g></svg>
+          <text class="v-lbl" x="35" y="83" text-anchor="middle">ID</text>
+          <text class="v-lbl" x="35" y="151" text-anchor="middle">CAM</text>
+          <path class="v-link" d="M58 47H70M58 115H70M118 47H132M118 115H132M184 47 201 73M184 115 201 89M225 81H240"/>
+          <g class="v-net"><rect x="70" y="29" width="8" height="36"/><rect x="84" y="33" width="8" height="28"/><rect x="98" y="37" width="8" height="20"/><rect x="110" y="41" width="8" height="12"/><rect x="70" y="97" width="8" height="36"/><rect x="84" y="101" width="8" height="28"/><rect x="98" y="105" width="8" height="20"/><rect x="110" y="109" width="8" height="12"/></g>
+          <path class="v-shared" d="M94 67V75M94 89V97"/>
+          <text class="v-lbl v-small" x="94" y="84.6" text-anchor="middle">shared weights</text>
+          <rect class="v-emb v-et" x="132" y="43" width="8" height="8" style="--a:0.9"/><rect class="v-emb v-et" x="142.5" y="43" width="8" height="8" style="--a:0.3"/><rect class="v-emb v-et" x="153" y="43" width="8" height="8" style="--a:0.75"/><rect class="v-emb v-et" x="163.5" y="43" width="8" height="8" style="--a:0.5"/><rect class="v-emb v-et" x="174" y="43" width="8" height="8" style="--a:0.2"/>
+          <rect class="v-emb v-eb" x="132" y="111" width="8" height="8" style="--a:0.85;--b:0.2"/><rect class="v-emb v-eb" x="142.5" y="111" width="8" height="8" style="--a:0.35;--b:0.85"/><rect class="v-emb v-eb" x="153" y="111" width="8" height="8" style="--a:0.7;--b:0.3"/><rect class="v-emb v-eb" x="163.5" y="111" width="8" height="8" style="--a:0.55;--b:0.95"/><rect class="v-emb v-eb" x="174" y="111" width="8" height="8" style="--a:0.25;--b:0.6"/>
+          <circle class="v-l1" cx="212" cy="81" r="13"/>
+          <text class="v-l1t" x="212" y="84.4" text-anchor="middle">L1</text>
+          <text class="v-lbl v-small" x="240" y="67">DISTANCE</text>
+          <rect class="v-trk" x="240" y="74" width="70" height="10"/>
+          <rect class="v-dist" x="240" y="74" width="70" height="10"/>
+          <path class="v-thr" d="M275 70V88"/>
+          <text class="v-yes" x="275" y="106" text-anchor="middle">MATCH</text>
+          <text class="v-no" x="275" y="106" text-anchor="middle">NO MATCH</text>
+          <circle class="v-dot" cx="60" cy="47" r="2.5"/>
+          <circle class="v-dot" cx="60" cy="115" r="2.5"/>
+        </svg>
+        <p class="fig"><b data-count="93" data-suf="%">93%</b><span>Precision and recall, LFW test set</span></p>
+        <h3>One-shot face verification</h3>
+        <p>A Siamese CNN after Koch et al., with a shared-weight embedding network and an L1 distance layer. It runs as a live webcam verifier in OpenCV with tunable detection and verification thresholds.</p>
+        <ul class="tags"><li>Siamese network</li><li>One-shot learning</li><li>OpenCV</li></ul>
+        <a class="more" href="https://github.com/darkbit404/faceRecg">Code on GitHub</a>
+      </article>
+    </div>
+    <p class="all reveal"><a class="more" href="https://github.com/darkbit404">More on GitHub</a></p>
+  </div>
+</section>
+
+<section class="band" id="publication">
+  <div class="wrap">
+    <div class="sh reveal"><p class="kick">Achievement unlocked</p><h2>Publication</h2></div>
+    <div class="ach" data-file="publication.md">
+      <article class="panel achv reveal">
+        <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path class="hx" d="M32 4 56.25 18V46L32 60 7.75 46V18Z"/><rect class="ic" x="23" y="19" width="18" height="25" rx="2"/><path class="ic" d="M27 26H37M27 31H37M27 36H33"/></svg>
+        <div>
+          <p class="venue">IEEE Access · August 2025 · First author</p>
+          <h3 class="ptitle"><a href="https://ieeexplore.ieee.org/abstract/document/11129628">Distributed Anomaly Detection using Federated Learning</a></h3>
+          <p class="authors"><strong>P. K. Singh</strong>, A. Chowdhury and A. Pal. <a href="https://doi.org/10.1109/ACCESS.2025.3600450">doi:10.1109/ACCESS.2025.3600450</a></p>
+        </div>
+      </article>
+      <article class="panel achv reveal" style="--d:.1s">
+        <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path class="hx" d="M32 4 56.25 18V46L32 60 7.75 46V18Z"/><path class="st" d="M32 20 L34.94 27.95 L43.41 28.29 L36.76 33.55 L39.05 41.71 L32 37 L24.95 41.71 L27.24 33.55 L20.59 28.29 L29.06 27.95Z"/></svg>
+        <div>
+          <p class="venue">Award</p>
+          <h3>Sir C.V. Raman Award</h3>
+          <p class="authors">Office of Academic Research, Vellore Institute of Technology. <a href="https://drive.google.com/file/d/1oatsmKb4flhkDXxthgaTEKe-i_-JegQ_/view?usp=sharing">View certificate</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <div class="sh reveal"><p class="kick">Loadout</p><h2>Skills</h2></div>
+    <div class="slots" data-file="skills.json">
+      <div class="panel slot reveal"><h3>Areas</h3><ul class="tags"><li>Machine learning</li><li>Deep learning</li><li>Computer vision</li><li>Federated learning</li></ul></div>
+      <div class="panel slot reveal"><h3>Languages</h3><ul class="tags"><li>Python</li><li>C++</li><li>SQL</li><li>JavaScript</li></ul></div>
+      <div class="panel slot reveal"><h3>Libraries</h3><ul class="tags"><li>PyTorch</li><li>OpenCV</li><li>GStreamer</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>scikit-learn</li></ul></div>
+      <div class="panel slot reveal"><h3>Tools</h3><ul class="tags"><li>ROS2</li><li>Git and GitHub</li></ul></div>
+    </div>
+
+    <div class="sh train reveal"><p class="kick">Training</p><h2>Education</h2></div>
+    <article class="panel edu reveal" data-file="education.md">
+      <h3>Integrated M.Tech, Computer Science and Engineering</h3>
+      <p>Vellore Institute of Technology, Chennai</p>
+      <p>CGPA 7.6 / 10</p>
+      <p class="when">Sep 2020 to May 2025</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="contact" id="contact" data-file="contact.txt">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="band">
+    <div class="wrap">
+      <div class="sh reveal"><p class="kick">Squad up</p><h2>Contact</h2></div>
+      <p class="reveal">Email is the quickest way to reach me.</p>
+      <p class="mail reveal"><a href="mailto:pratyushksingh2001@gmail.com">pratyushksingh2001@gmail.com</a></p>
+      <div class="cta reveal">
+        <a class="deploy" href="mailto:pratyushksingh2001@gmail.com">Send invite<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6 3 10.5Z"/></svg></a>
+        <button type="button" class="ghost copy" id="copy" data-mail="pratyushksingh2001@gmail.com">Copy email</button>
+      </div>
+      <ul class="social reveal">
+        <li><a href="https://www.linkedin.com/in/prtyshks/">linkedin.com/in/prtyshks</a></li>
+        <li><a href="https://github.com/darkbit404">github.com/darkbit404</a></li>
+        <li><a href="https://orcid.org/0009-0002-8509-6920">ORCID 0009-0002-8509-6920</a></li>
+      </ul>
+      <p class="foot">© 2026 Pratyush Kumar Singh</p>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rb" cx="24" cy="24" r="21"/><circle class="rg" id="ring" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
+</button>
+
+</body>
+</html>
