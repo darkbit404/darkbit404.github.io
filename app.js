@@ -350,28 +350,48 @@ if (!loader || root.classList.contains('noload')) {
   let tipI = Math.floor(Math.random() * tips.length);
   tipEl.textContent = tips[tipI];
   const tipTimer = setInterval(() => { tipI = (tipI + 1) % tips.length; tipEl.textContent = tips[tipI]; }, 1500);
-  let loaded = document.readyState === 'complete', p = 0;
-  const t0 = performance.now();
-  addEventListener('load', () => { loaded = true; });
+  // The bar is drawn from elapsed time, not frame count, so it keeps the same pace at any frame rate.
+  // It climbs toward 90% while the page loads, then fills to 100% once the page has loaded (but not
+  // before MIN) or once SLOW has passed, whichever comes first. style.css hides the loader on its own
+  // 4.5 s after it appears, so SLOW + FILL + HOLD stays well under that.
+  const MIN = 1300, SLOW = 3300, FILL = 350, HOLD = 300;
+  const cssGone = loader.getAnimations ? loader.getAnimations().find(a => a.animationName === 'gone') : null;
+  const t0 = cssGone && cssGone.startTime != null ? cssGone.startTime : performance.now();   // when the loader first showed
+  const climb = el => (el < 1400 ? 90 * (1 - (1 - el / 1400) ** 2) : 90 + 6 * (1 - Math.exp((1400 - el) / 1500)));
+  let doneAt = null, from = 0, over = false;
+  const draw = p => {
+    const v = Math.floor(p);
+    pct.textContent = v + '%';
+    fill.style.width = p + '%';
+    dr.style.left = p + '%';
+    msg.textContent = steps.filter(s => v >= s[0]).pop()[1];
+  };
   const finish = () => {
+    // in a background tab, wait until the visitor looks so the entrance plays in front of them
+    if (document.hidden) { document.addEventListener('visibilitychange', finish, { once: true }); return; }
+    over = true;
+    draw(100);
     clearInterval(tipTimer);
     loader.classList.add('out');
     try { sessionStorage.setItem('pks-seen', '1'); } catch (e) { /* storage blocked: show the loader again next time */ }
     ready();
     setTimeout(() => loader.remove(), 800);
   };
+  const settle = () => {
+    if (doneAt != null) return;
+    doneAt = performance.now();
+    from = climb(doneAt - t0);
+    setTimeout(finish, FILL + HOLD);
+  };
+  const since = () => performance.now() - t0;
+  const onLoad = () => setTimeout(settle, Math.max(0, MIN - since()));
+  if (document.readyState === 'complete') onLoad(); else addEventListener('load', onLoad, { once: true });
+  setTimeout(settle, Math.max(0, SLOW - since()));
   const ldStep = now => {
-    const el = Math.max(0, now - t0);  // rAF time can be slightly earlier than t0
-    const cap = (loaded && el > 1300) || el > 3800 ? 100 : Math.min(90, el / 1400 * 90);
-    p += (cap - p) * .14;
-    if (cap === 100 && p > 99.5) p = 100;
-    const v = Math.max(0, Math.floor(p));
-    pct.textContent = v + '%';
-    fill.style.width = p + '%';
-    dr.style.left = p + '%';
-    msg.textContent = steps.filter(s => v >= s[0]).pop()[1];
-    if (p < 100) requestAnimationFrame(ldStep);
-    else setTimeout(finish, 300);
+    if (over) return;
+    const k = doneAt == null ? 0 : clamp((now - doneAt) / FILL, 0, 1);   // rAF time can be slightly earlier than doneAt
+    draw(doneAt == null ? climb(Math.max(0, now - t0)) : from + (100 - from) * (1 - (1 - k) ** 3));
+    requestAnimationFrame(ldStep);
   };
   requestAnimationFrame(ldStep);
 }
