@@ -25,7 +25,6 @@ The site looks like a tactical game menu and is built with plain HTML, CSS and J
 | `app.js` | Loader, live feed, terminal, reveals and other interactions |
 | `favicon.svg` | Site icon |
 | `resume.pdf` | Downloadable resume |
-| `CONTEXT.md` | Notes for anyone (or any AI assistant) editing the project |
 
 ## Run locally
 
