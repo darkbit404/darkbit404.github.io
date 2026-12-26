@@ -1,115 +1,104 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blogs · Pratyush Kumar Singh</title>
-<meta name="description" content="Blog posts on tech topics by Pratyush Kumar Singh, Computer Vision Engineer at IIT Bombay.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Blogs · Pratyush Kumar Singh">
-<meta property="og:description" content="Blog posts on tech topics by Pratyush Kumar Singh, Computer Vision Engineer at IIT Bombay.">
-<meta name="theme-color" content="#0b0e10">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../style.css">
-<script>{const d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('pks-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noload');if(localStorage.getItem('pks-still'))d.classList.add('still')}catch(e){}}</script>
-<script src="../app.js" defer></script>
-</head>
-<body>
+---
+layout: blog
+title: Blogs
+description: Writing on tech topics by Pratyush Kumar Singh, Computer Vision Engineer at IIT Bombay. Series to read in order, and standalone articles.
+---
+{%- comment -%}
+  The blog's front page. You don't edit it to publish: both shelves are built from _series/, _parts/ and
+  _articles/ (see "Write for the blog" in README.md). The topic filter is built from the cards' topics.
+{%- endcomment -%}
 
-<div class="bgfx" aria-hidden="true">
-  <div class="radar-bg">
-    <div class="rb-sweep"></div>
-    <i class="rb-blip" style="left:25.89%;top:40.26%;animation-delay:-1.89s"></i>
-    <i class="rb-blip" style="left:18.62%;top:69.61%;animation-delay:-3.39s"></i>
-    <i class="rb-blip" style="left:41.55%;top:68.13%;animation-delay:-4.31s"></i>
-    <i class="rb-blip" style="left:43.5%;top:38.74%;animation-delay:-.83s"></i>
-    <i class="rb-blip" style="left:35.15%;top:52.09%;animation-delay:-2.72s"></i>
-    <i class="rb-blip" style="left:63.75%;top:73.82%;animation-delay:-5.83s"></i>
-  </div>
-</div>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="../index.html">
-      <svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 11V29L20 38 4 29V11Z"/><text x="20" y="24.5" text-anchor="middle">PKS</text></svg>
-      <span>Pratyush Kumar Singh</span>
-    </a>
-    <nav aria-label="Pages">
-      <a href="../index.html">Home</a>
-      <a href="index.html" aria-current="page">Blogs</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p class="clock" aria-hidden="true"><i></i><span id="clock">Mumbai</span></p>
-  </div>
-</header>
-
-<main id="main">
+{%- comment -%} Order the series by their newest part, most recent first; a series with no parts yet goes last. {%- endcomment -%}
+{%- capture keys -%}
+  {%- for s in site.series -%}
+    {%- assign dir = "_parts/" | append: s.slug | append: "/" -%}
+    {%- assign newest = site.parts | where_exp: "p", "p.relative_path contains dir" | sort: "date" | last -%}
+    {%- if newest -%}{{ newest.date | date: "%Y%m%d" }}{%- else -%}00000000{%- endif -%}|{{ s.slug }};
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign keys = keys | split: ";" | sort | reverse -%}
+{%- assign articles = site.articles | sort: "date" | reverse -%}
 
 <section class="band blog-top">
   <div class="wrap">
     <div class="reveal"><p class="kick">Briefings</p><h1>Blogs</h1></div>
-    <p class="lead reveal">Writing on the tech topics I work with and learn about.</p>
+    <p class="lead reveal">Writing on the tech topics I work with and learn about: series to read in order, and standalone articles.</p>
+    <ul class="links reveal"><li><a href="{{ '/blogs/feed.xml' | relative_url }}">RSS feed</a></li></ul>
     <div class="filters" id="filters" role="group" aria-label="Filter posts by topic" hidden></div>
   </div>
 </section>
 
-<section class="band alt" aria-label="Posts">
+<section class="band alt shelf" id="series" aria-labelledby="series-h">
   <div class="wrap">
-    <div class="posts" id="posts">
-      <!-- One card per post, newest first. To add a post, copy this card above the others, remove the
-           comment marks around it and fill it in. The topic filter is built from the tags by itself.
-
-      <article class="card post reveal">
-        <p class="post-meta"><time datetime="2027-01-15">15 Jan 2027</time> · 6 min read</p>
-        <h2><a href="post-name.html">Post title</a></h2>
-        <p>One-sentence summary of the post.</p>
-        <ul class="tags"><li>Topic</li><li>Another topic</li></ul>
+    <div class="sh reveal"><p class="kick">Campaigns</p><h2 id="series-h">Series</h2></div>
+    <div class="posts">
+      {%- for k in keys %}
+      {%- assign slug = k | split: "|" | last -%}
+      {%- assign s = site.series | where: "slug", slug | first -%}
+      {%- assign dir = "_parts/" | append: s.slug | append: "/" -%}
+      {%- assign parts = site.parts | where_exp: "p", "p.relative_path contains dir" | sort: "part" -%}
+      {%- assign total = parts.size | plus: s.planned.size -%}
+      {%- assign newest = parts | sort: "date" | last -%}
+      {%- assign mins = 0 -%}
+      {%- for p in parts -%}
+        {%- capture m -%}{% include minutes.html doc=p %}{%- endcapture -%}
+        {%- assign mins = mins | plus: m -%}
+      {%- endfor %}
+      <article class="card post series-card reveal" data-parts="{% for p in parts %}{{ p.url | relative_url }} {% endfor %}">
+        <p class="post-meta">{% if parts.size == 0 %}{% if total > 0 %}{{ total }} part{% if total != 1 %}s{% endif %} planned{% else %}Coming soon{% endif %}{% elsif total > parts.size %}{{ parts.size }} of {{ total }} parts{% else %}{{ parts.size }} part{% if parts.size != 1 %}s{% endif %}{% endif %}{% if parts.size > 0 %} · {{ mins }} min{% endif %} · {% if s.status == "complete" %}<span class="state done">Complete</span>{% else %}<span class="state">Ongoing</span>{% endif %}</p>
+        <h3><a href="{{ s.url | relative_url }}">{{ s.title }}</a></h3>
+        {%- if s.summary %}
+        <p>{{ s.summary }}</p>
+        {%- endif %}
+        {%- if newest %}
+        <p class="latest">Latest: <a href="{{ newest.url | relative_url }}">Part {{ newest.part }} · {{ newest.title }}</a></p>
+        {%- endif %}
+        <p class="progress" hidden><span class="pbar"><i></i></span><span class="ptext"></span></p>
+        {%- if s.topics %}
+        <ul class="tags">{% for t in s.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+        {%- endif %}
       </article>
-      -->
+      {%- endfor %}
     </div>
-
-    <!-- Shown only while the list above has no posts. -->
+    <p class="none" hidden>No series on this topic yet.</p>
+    {%- if site.series.size == 0 %}
     <div class="panel empty reveal">
-      <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path class="hx" d="M32 4 56.25 18V46L32 60 7.75 46V18Z"/><rect class="ic" x="23" y="19" width="18" height="25" rx="2"/><path class="ic" d="M27 26H37M27 31H37M27 36H33"/></svg>
+      <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path class="hx" d="M32 4 56.25 18V46L32 60 7.75 46V18Z"/><path class="ic" d="M20 22H44M20 32H44M20 42H36"/><circle class="st" cx="44" cy="42" r="3"/></svg>
       <div>
-        <h2>First posts coming soon</h2>
-        <p>Meanwhile, my work is on the <a href="../index.html">portfolio page</a>, and email is the quickest way to reach me.</p>
+        <h3>First series coming soon</h3>
+        <p>A series is a set of posts on one topic, read in order, one idea per part.</p>
       </div>
     </div>
+    {%- endif %}
   </div>
 </section>
 
-</main>
-
-<footer class="contact" id="contact">
-  <div class="hazard" aria-hidden="true"></div>
-  <div class="band">
-    <div class="wrap">
-      <div class="sh reveal"><p class="kick">Squad up</p><h2>Contact</h2></div>
-      <p class="reveal">Email is the quickest way to reach me.</p>
-      <p class="mail reveal"><a href="mailto:pratyushksingh2001@gmail.com">pratyushksingh2001@gmail.com</a></p>
-      <div class="cta reveal">
-        <a class="deploy" href="mailto:pratyushksingh2001@gmail.com">Send invite<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6 3 10.5Z"/></svg></a>
-        <button type="button" class="ghost copy" id="copy" data-mail="pratyushksingh2001@gmail.com">Copy email</button>
-      </div>
-      <ul class="social reveal">
-        <li><a href="https://www.linkedin.com/in/prtyshks/">linkedin.com/in/prtyshks</a></li>
-        <li><a href="https://github.com/darkbit404">github.com/darkbit404</a></li>
-        <li><a href="https://orcid.org/0009-0002-8509-6920">ORCID 0009-0002-8509-6920</a></li>
-      </ul>
-      <p class="foot">© 2026 Pratyush Kumar Singh</p>
+<section class="band shelf" id="articles" aria-labelledby="articles-h">
+  <div class="wrap">
+    <div class="sh reveal"><p class="kick">Field notes</p><h2 id="articles-h">Articles</h2></div>
+    <div class="posts">
+      {%- for a in articles %}
+      <article class="card post reveal">
+        <p class="post-meta"><time datetime="{{ a.date | date: '%Y-%m-%d' }}">{{ a.date | date: "%-d %b %Y" }}</time> · {% include minutes.html doc=a %} min read</p>
+        <h3><a href="{{ a.url | relative_url }}">{{ a.title }}</a></h3>
+        {%- if a.summary %}
+        <p>{{ a.summary }}</p>
+        {%- endif %}
+        {%- if a.topics %}
+        <ul class="tags">{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </article>
+      {%- endfor %}
     </div>
+    <p class="none" hidden>No articles on this topic yet.</p>
+    {%- if articles.size == 0 %}
+    <div class="panel empty reveal">
+      <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path class="hx" d="M32 4 56.25 18V46L32 60 7.75 46V18Z"/><rect class="ic" x="23" y="19" width="18" height="25" rx="2"/><path class="ic" d="M27 26H37M27 31H37M27 36H33"/></svg>
+      <div>
+        <h3>First articles coming soon</h3>
+        <p>Meanwhile, my work is on the <a href="{{ '/' | relative_url }}">portfolio page</a>, and email is the quickest way to reach me.</p>
+      </div>
+    </div>
+    {%- endif %}
   </div>
-</footer>
-
-<button class="totop" id="totop" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="rb" cx="24" cy="24" r="21"/><circle class="rg" id="ring" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
-</button>
-
-</body>
-</html>
+</section>

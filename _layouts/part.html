@@ -1,0 +1,67 @@
+---
+layout: blog
+---
+{%- comment -%}
+  One part of a series. The folder the file sits in (_parts/<series-name>/) names its series,
+  and its "part" number sets its place. The panel and the previous and next links are built from the other parts.
+{%- endcomment -%}
+{%- assign bits = page.relative_path | split: "/" -%}
+{%- assign ser = site.series | where: "slug", bits[1] | first -%}
+{%- assign ser_title = ser.title | default: bits[1] -%}
+{%- assign ser_url = ser.url | default: "/blogs/" | relative_url -%}
+{%- assign dir = "_parts/" | append: bits[1] | append: "/" -%}
+{%- assign parts = site.parts | where_exp: "p", "p.relative_path contains dir" | sort: "part" -%}
+{%- assign total = parts.size | plus: ser.planned.size -%}
+{%- assign i = 0 -%}
+{%- for p in parts -%}{%- if p.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign prev = nil -%}
+{%- if i > 0 -%}{%- assign prev_i = i | minus: 1 -%}{%- assign prev = parts[prev_i] -%}{%- endif -%}
+{%- assign next_i = i | plus: 1 -%}
+{%- assign next = parts[next_i] -%}
+{%- assign topics = page.topics | default: ser.topics -%}
+<article class="band post-page part-page" data-read="{{ page.url | relative_url }}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/blogs/' | relative_url }}">Blogs</a><a href="{{ ser_url }}">{{ ser_title }}</a><span aria-current="page">Part {{ page.part }}</span></nav>
+
+    <details class="series-box" open>
+      <summary><span class="sb-k">Series</span><b>{{ ser_title }}</b><span>Part {{ page.part }} of {{ total }}</span></summary>
+      <ol class="parts mini">
+        {%- for p in parts %}
+        <li><a href="{{ p.url | relative_url }}" data-read="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}><span class="pn">{{ p.part }}</span><span class="pt"><b>{{ p.title }}</b></span><span class="pm"></span></a></li>
+        {%- endfor %}
+        {%- for t in ser.planned %}
+        <li class="soon"><span class="pn">{{ parts.size | plus: forloop.index }}</span><span class="pt"><b>{{ t }}</b></span><span class="pm">Coming soon</span></li>
+        {%- endfor %}
+      </ol>
+    </details>
+    <script>if(matchMedia('(max-width: 699px)').matches)document.currentScript.previousElementSibling.open=false</script>
+
+    <header class="post-head">
+      <p class="post-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time> · {% include minutes.html doc=page %} min read</p>
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="lead">{{ page.summary }}</p>
+      {%- endif %}
+      {%- if topics %}
+      <ul class="tags">{% for t in topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </header>
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <nav class="post-nav" aria-label="More in this series">
+      {%- if prev %}
+      <a class="prev" href="{{ prev.url | relative_url }}"><span>Part {{ prev.part }}</span>{{ prev.title }}</a>
+      {%- else %}
+      <a class="prev" href="{{ ser_url }}"><span>Series</span>{{ ser_title }}</a>
+      {%- endif %}
+      {%- if next %}
+      <a class="next" href="{{ next.url | relative_url }}"><span>Part {{ next.part }}</span>{{ next.title }}</a>
+      {%- else %}
+      <a class="next" href="{{ ser_url }}"><span>{% if ser.planned.size > 0 %}Part {{ parts.size | plus: 1 }} coming soon{% else %}End of series{% endif %}</span>Back to {{ ser_title }}</a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>

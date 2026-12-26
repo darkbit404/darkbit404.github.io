@@ -1,0 +1,3 @@
+{%- comment -%} Read time of include.doc in whole minutes, at 200 words a minute, rounded up. {%- endcomment -%}
+{%- assign _words = include.doc.content | strip_html | number_of_words -%}
+{{- _words | plus: 199 | divided_by: 200 | at_least: 1 -}}

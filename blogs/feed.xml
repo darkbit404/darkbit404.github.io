@@ -1,0 +1,33 @@
+---
+layout: null
+---
+{%- assign items = site.articles | concat: site.parts | sort: "date" | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Blogs · {{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link href="{{ '/blogs/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/blogs/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/blogs/' | absolute_url }}</id>
+  <updated>{% if items.size > 0 %}{{ items.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author><name>{{ site.title | xml_escape }}</name></author>
+  {%- for p in items limit: 20 %}
+  {%- if p.collection == "parts" -%}
+    {%- assign bits = p.relative_path | split: "/" -%}
+    {%- assign ser = site.series | where: "slug", bits[1] | first -%}
+    {%- capture entry_title -%}{{ ser.title | default: bits[1] }}, part {{ p.part }}: {{ p.title }}{%- endcapture -%}
+  {%- else -%}
+    {%- assign entry_title = p.title -%}
+  {%- endif %}
+  <entry>
+    <title>{{ entry_title | xml_escape }}</title>
+    <link href="{{ p.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ p.url | absolute_url }}</id>
+    <updated>{{ p.date | date_to_xmlschema }}</updated>
+    {%- if p.summary %}
+    <summary>{{ p.summary | xml_escape }}</summary>
+    {%- endif %}
+    <content type="html">{{ p.content | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

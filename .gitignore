@@ -1,1 +1,9 @@
 CONTEXT.md
+# Jekyll's local build output and preview files
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+.bundle/
+vendor/

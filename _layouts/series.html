@@ -1,0 +1,55 @@
+---
+layout: blog
+---
+{%- comment -%}
+  A series page: what the series covers, then its numbered parts. Built from _series/<series-name>.md
+  and every file in _parts/<series-name>/, ordered by their "part" numbers.
+{%- endcomment -%}
+{%- assign dir = "_parts/" | append: page.slug | append: "/" -%}
+{%- assign parts = site.parts | where_exp: "p", "p.relative_path contains dir" | sort: "part" -%}
+{%- assign total = parts.size | plus: page.planned.size -%}
+{%- assign mins = 0 -%}
+{%- for p in parts -%}
+  {%- capture m -%}{% include minutes.html doc=p %}{%- endcapture -%}
+  {%- assign mins = mins | plus: m -%}
+{%- endfor -%}
+{%- assign intro = content | strip_html | strip -%}
+<article class="band post-page series-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/blogs/' | relative_url }}">Blogs</a><span aria-current="page">{{ page.title }}</span></nav>
+
+    <header class="post-head">
+      <p class="post-meta">Series · {% if parts.size == 0 %}{% if total > 0 %}{{ total }} part{% if total != 1 %}s{% endif %} planned{% else %}Coming soon{% endif %}{% elsif total > parts.size %}{{ parts.size }} of {{ total }} parts out{% else %}{{ parts.size }} part{% if parts.size != 1 %}s{% endif %}{% endif %}{% if parts.size > 0 %} · {{ mins }} min{% endif %} · {% if page.status == "complete" %}<span class="state done">Complete</span>{% else %}<span class="state">Ongoing</span>{% endif %}</p>
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="lead">{{ page.summary }}</p>
+      {%- endif %}
+      {%- if page.topics %}
+      <ul class="tags">{% for t in page.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </header>
+
+    {%- if intro != "" %}
+    <div class="prose">
+      {{ content }}
+    </div>
+    {%- endif %}
+
+    {%- if parts.size > 0 %}
+    <a class="deploy start" id="start" href="{{ parts.first.url | relative_url }}">Start with Part {{ parts.first.part }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6 3 10.5Z"/></svg></a>
+    {%- endif %}
+
+    <h2 class="parts-h">Parts</h2>
+    <ol class="parts">
+      {%- for p in parts %}
+      <li><a href="{{ p.url | relative_url }}" data-read="{{ p.url | relative_url }}"><span class="pn">{{ p.part }}</span><span class="pt"><b>{{ p.title }}</b>{% if p.summary %}<small>{{ p.summary }}</small>{% endif %}</span><span class="pm">{% include minutes.html doc=p %} min</span></a></li>
+      {%- endfor %}
+      {%- for t in page.planned %}
+      <li class="soon"><span class="pn">{{ parts.size | plus: forloop.index }}</span><span class="pt"><b>{{ t }}</b></span><span class="pm">Coming soon</span></li>
+      {%- endfor %}
+    </ol>
+    {%- if total == 0 %}
+    <p class="none">The first part is on its way.</p>
+    {%- endif %}
+  </div>
+</article>

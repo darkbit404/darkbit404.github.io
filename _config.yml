@@ -1,0 +1,28 @@
+# Jekyll settings. GitHub Pages runs Jekyll on every push to main, but only the blog uses it:
+# files without front matter (Home's index.html, style.css, app.js, resume.pdf) are copied as they are.
+
+title: Pratyush Kumar Singh
+description: Writing on tech topics by Pratyush Kumar Singh, Computer Vision Engineer at IIT Bombay.
+url: https://darkbit404.github.io
+timezone: Asia/Kolkata
+
+# The blog's writing lives in three folders, and each becomes pages under blogs/.
+# parts is listed first so that read times on the other pages count finished text.
+collections:
+  parts:        # _parts/<series-name>/<part-name>.md  ->  blogs/<series-name>/<part-name>.html
+    output: true
+    permalink: /blogs/:path:output_ext
+  articles:     # _articles/<article-name>.md          ->  blogs/<article-name>.html
+    output: true
+    permalink: /blogs/:name:output_ext
+  series:       # _series/<series-name>.md             ->  blogs/<series-name>/
+    output: true
+    permalink: /blogs/:name/
+
+defaults:
+  - scope: {path: "", type: parts}
+    values: {layout: part}
+  - scope: {path: "", type: articles}
+    values: {layout: article}
+  - scope: {path: "", type: series}
+    values: {layout: series}

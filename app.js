@@ -1,5 +1,5 @@
 /* Site interactions: loading screen, live camera feed with radar, terminal, reveals, counters, scroll spy (Home);
-   topic filter (Blogs). Every part checks that its elements exist, so the same file runs on every page. */
+   topic filter and reading progress (Blogs). Every part checks that its elements exist, so the same file runs on every page. */
 {
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -455,16 +455,20 @@ if (navLinks.length && 'IntersectionObserver' in window) {
   ['top', 'terminal', 'experience', 'projects', 'publication', 'skills', 'contact'].forEach(id => { const s = byId(id); if (s) spyIO.observe(s); });
 }
 
-/* ---------- blogs: filter the post list by topic (the tags on each card) ---------- */
-const posts = byId('posts'), filters = byId('filters');
-if (posts && filters) {
-  const cards = $$('#posts .post');
+/* ---------- blogs: topic filter on the hub, for both shelves (built from the topics on each card) ---------- */
+const filters = byId('filters');
+if (filters) {
+  const cards = $$('.shelf .post');
   const tagsOf = c => [...c.querySelectorAll('.tags li')].map(li => li.textContent.trim());
   const topics = [...new Set(cards.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b));
   if (topics.length > 1) {
     const pick = t => {
       [...filters.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === t)));
       cards.forEach(c => { c.hidden = t !== '' && !tagsOf(c).includes(t); });
+      $$('.shelf').forEach(s => {   // say so when a shelf has posts, but none on this topic
+        const none = s.querySelector('.none'), own = [...s.querySelectorAll('.post')];
+        if (none) none.hidden = !own.length || own.some(c => !c.hidden);
+      });
     };
     ['', ...topics].forEach(t => {
       const b = document.createElement('button');
@@ -477,6 +481,59 @@ if (posts && filters) {
     });
     pick('');
     filters.hidden = false;
+  }
+}
+
+/* ---------- blogs: reading progress, kept only in this browser ----------
+   A part counts as read once its end (the previous/next links) comes into view. Read parts get a tick,
+   the series page's button becomes "Continue with Part N", and hub cards show how far you are. */
+const READ_KEY = 'pks-read';
+const loadRead = () => { try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); } catch (e) { return new Set(); } };
+let readSet = loadRead();
+const showRead = () => {
+  $$('.parts a[data-read]').forEach(a => {
+    const done = readSet.has(a.dataset.read);
+    a.classList.toggle('done', done);
+    let note = a.querySelector('.sr');
+    if (done && !note) { note = document.createElement('span'); note.className = 'sr'; note.textContent = ' (read)'; a.append(note); }
+    if (!done && note) note.remove();
+  });
+  const start = byId('start');
+  if (start) {
+    const list = $$('.series-page .parts a[data-read]');
+    const num = a => a.querySelector('.pn').textContent;
+    const next = list.find(a => !readSet.has(a.dataset.read));
+    const go = (a, text) => { start.setAttribute('href', a.getAttribute('href')); start.firstChild.textContent = text + num(a); };   // firstChild: the text before the arrow
+    if (!list.some(a => readSet.has(a.dataset.read))) go(list[0], 'Start with Part ');
+    else if (next) go(next, 'Continue with Part ');
+    else go(list[0], 'Read again from Part ');
+  }
+  $$('.series-card[data-parts]').forEach(c => {
+    const urls = c.dataset.parts.split(' ').filter(Boolean), bar = c.querySelector('.progress');
+    const n = urls.filter(u => readSet.has(u)).length;
+    if (!bar) return;
+    bar.hidden = !n;
+    if (n) {
+      bar.querySelector('i').style.width = (100 * n / urls.length) + '%';
+      bar.querySelector('.ptext').textContent = n === urls.length ? 'All ' + n + ' read' : n + ' of ' + urls.length + ' read';
+    }
+  });
+};
+showRead();
+addEventListener('pageshow', e => { if (e.persisted) { readSet = loadRead(); showRead(); } });   // back button
+const partPage = $('.part-page[data-read]');
+if (partPage) {
+  const mark = () => {
+    readSet = loadRead();
+    if (readSet.has(partPage.dataset.read)) return;
+    readSet.add(partPage.dataset.read);
+    try { localStorage.setItem(READ_KEY, JSON.stringify([...readSet])); } catch (e) {}
+    showRead();
+  };
+  const end = partPage.querySelector('.post-nav');
+  if (end && 'IntersectionObserver' in window) {
+    const endIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { endIO.disconnect(); mark(); } });
+    endIO.observe(end);
   }
 }
 

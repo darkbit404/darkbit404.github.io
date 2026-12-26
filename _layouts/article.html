@@ -1,0 +1,37 @@
+---
+layout: blog
+---
+{%- comment -%}
+  A standalone article. Older and Newer step through the other articles by date (series parts are not included).
+{%- endcomment -%}
+<article class="band post-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/blogs/' | relative_url }}">Blogs</a><span aria-current="page">{{ page.title }}</span></nav>
+
+    <header class="post-head">
+      <p class="post-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %b %Y" }}</time> · {% include minutes.html doc=page %} min read</p>
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="lead">{{ page.summary }}</p>
+      {%- endif %}
+      {%- if page.topics %}
+      <ul class="tags">{% for t in page.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </header>
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {%- if page.previous or page.next %}
+    <nav class="post-nav" aria-label="More articles">
+      {%- if page.previous %}
+      <a class="prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</article>
