@@ -1,4 +1,5 @@
-/* Portfolio interactions: loading screen, live camera feed with radar, terminal, reveals, counters, scroll spy. */
+/* Site interactions: loading screen, live camera feed with radar, terminal, reveals, counters, scroll spy (Home);
+   topic filter (Blogs). Every part checks that its elements exist, so the same file runs on every page. */
 {
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -334,6 +335,8 @@ if (svg) {
 const loader = byId('loader');
 if (!loader || root.classList.contains('noload')) {
   if (loader) loader.remove();
+  // a visitor who arrives on a blog page has seen the site: going to Home from there skips the loader
+  else try { sessionStorage.setItem('pks-seen', '1'); } catch (e) { /* storage blocked */ }
   ready();
 } else {
   const fill = byId('ldFill'), dr = byId('ldDrone'), msg = byId('ldMsg'), pct = byId('ldPct'), tipEl = byId('ldTip');
@@ -443,13 +446,38 @@ if ('IntersectionObserver' in window) {
   vizCards.forEach(c => c.classList.add('live'));
 }
 
-/* ---------- nav highlights the section in view ---------- */
-const navLinks = $$('nav a[href^="#"]');
-if ('IntersectionObserver' in window) {
+/* ---------- section bar highlights the section in view (Home only) ---------- */
+const navLinks = $$('.secbar a[href^="#"]');
+if (navLinks.length && 'IntersectionObserver' in window) {
   const spyIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['top', 'terminal', 'experience', 'projects', 'publication', 'skills', 'contact'].forEach(id => { const s = byId(id); if (s) spyIO.observe(s); });
+}
+
+/* ---------- blogs: filter the post list by topic (the tags on each card) ---------- */
+const posts = byId('posts'), filters = byId('filters');
+if (posts && filters) {
+  const cards = $$('#posts .post');
+  const tagsOf = c => [...c.querySelectorAll('.tags li')].map(li => li.textContent.trim());
+  const topics = [...new Set(cards.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b));
+  if (topics.length > 1) {
+    const pick = t => {
+      [...filters.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === t)));
+      cards.forEach(c => { c.hidden = t !== '' && !tagsOf(c).includes(t); });
+    };
+    ['', ...topics].forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fchip';
+      b.dataset.topic = t;
+      b.textContent = t || 'All';
+      b.addEventListener('click', () => pick(t));
+      filters.append(b);
+    });
+    pick('');
+    filters.hidden = false;
+  }
 }
 
 /* ---------- back to top ring ---------- */

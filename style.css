@@ -30,6 +30,8 @@
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth;background:var(--bg)}
+@media(min-width:900px){html:has(.secbar){scroll-padding-top:140px}}   /* Home: clear the header and the section bar */
+[hidden]{display:none !important}
 body{margin:0;color:var(--ink);font:16.5px/1.6 "Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;cursor:var(--cursor)}
 
 /* backdrop, fixed behind the page: a tactical grid and a slow radar sweep */
@@ -137,19 +139,23 @@ p{margin:0}
 .emb path{fill:rgba(255,197,49,.12);stroke:var(--hi);stroke-width:2}
 .emb text{fill:var(--hi);font:700 10.5px "Chakra Petch",sans-serif;letter-spacing:.04em}
 .emb.big{width:66px;height:66px}
-nav{display:flex;align-items:center;gap:2px;overflow-x:auto;max-width:100%}
-nav a{position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
-nav a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--hi);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-nav a:not(.btn):hover,nav a.on{color:var(--ink)}
-nav a:not(.btn):hover::after,nav a.on::after{transform:scaleX(1)}
-nav .btn{min-height:40px;margin-left:8px;padding:0 18px;font-size:13px}
+:is(.top,.secbar) nav{display:flex;align-items:center;gap:2px;overflow-x:auto;max-width:100%}
+:is(.top,.secbar) nav a{position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
+:is(.top,.secbar) nav a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--hi);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+:is(.top,.secbar) nav a:not(.btn):hover,:is(.top,.secbar) nav a.on,:is(.top,.secbar) nav a[aria-current]{color:var(--ink)}
+:is(.top,.secbar) nav a:not(.btn):hover::after,:is(.top,.secbar) nav a.on::after,:is(.top,.secbar) nav a[aria-current]::after{transform:scaleX(1)}
+:is(.top,.secbar) nav .btn{min-height:40px;margin-left:8px;padding:0 18px;font-size:13px}
 .clock{display:none;align-items:center;gap:8px;color:var(--soft);font:600 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .clock i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:blink 2s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
 @media(min-width:1440px){.clock{display:flex}}
-@media(min-width:900px) and (max-width:1179px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-@media(min-width:900px) and (max-width:1023px){nav a{padding:0 8px}nav a:not(.btn)::after{left:8px;right:8px}}
-@media(max-width:899px){nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}}
+
+/* section bar: Home's section links, under the hero. It sticks below the header (68px tall on wide
+   screens) and at the top of the screen on phones, where the header scrolls away. */
+.secbar{position:sticky;top:0;z-index:9;padding:4px max(5vw,16px);background:rgba(11,14,16,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+@media(min-width:900px){.secbar{top:68px}.secbar nav .btn{margin-left:auto}}
+@media(min-width:900px) and (max-width:1023px){.secbar nav a{padding:0 8px}.secbar nav a:not(.btn)::after{left:8px;right:8px}}
+@media(max-width:899px){.secbar nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}}
 
 /* hero */
 .hero .wrap{display:grid;gap:clamp(28px,4vw,60px);align-items:center}
@@ -475,6 +481,59 @@ kbd{display:inline-block;min-width:28px;padding:2px 7px;background:var(--p1);box
 .social a:hover{color:var(--hi)}
 .foot{margin-top:46px;color:var(--soft);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 
+/* blogs: the list page */
+.blog-top .lead{margin-bottom:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.fchip{min-height:40px;padding:0 14px;border:0;background:rgba(255,255,255,.06);color:var(--body);font:600 14px/1 "Chakra Petch",system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);transition:color .2s,box-shadow .2s}
+.fchip:hover{color:var(--hi);box-shadow:inset 0 0 0 1.5px var(--hi)}
+.fchip[aria-pressed="true"]{background:var(--hi);color:var(--bg);box-shadow:none}
+.fchip:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--hi)}
+.fchip[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 2px var(--bg)}
+@media(pointer:coarse){.fchip{min-height:44px}}
+.posts{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.post-meta,.card .post-meta{color:var(--soft);font-size:13.5px;font-weight:600;letter-spacing:.06em}
+.post h2{font:600 21px/1.3 "Chakra Petch",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.post h2 a{color:var(--ink);text-decoration:none;transition:color .2s}
+.post h2 a::before{content:"";position:absolute;inset:0}   /* the whole card opens the post */
+.post:hover h2 a{color:var(--hi)}
+.posts:has(.post)~.empty{display:none}
+.empty{display:flex;align-items:flex-start;gap:22px;max-width:780px;padding:clamp(22px,2.8vw,34px)}
+.empty h2{font-size:clamp(30px,3.4vw,40px)}
+.empty p{color:var(--body);margin-top:12px}
+
+/* blogs: a post page */
+.post-page .wrap{max-width:780px}
+.back{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--soft);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.back:hover{color:var(--hi)}
+.post-head{margin:18px 0 36px}
+.post-head h1{font-size:clamp(44px,6vw,72px);margin-top:12px}
+.post-head .lead{margin:18px 0}
+.post-head .tags{margin:0;padding:0}
+.prose{font-size:clamp(17px,1.4vw,18px);line-height:1.75;color:var(--body)}
+.prose>*+*{margin-top:1.1em}
+.prose h2{font-size:clamp(32px,3.6vw,42px);color:var(--ink);margin-top:1.5em}
+.prose h3{font-size:20px;color:var(--ink);margin-top:1.4em}
+.prose strong{color:var(--ink)}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li+li{margin-top:.4em}
+.prose li::marker{color:var(--hi)}
+.prose code{font:.88em var(--mono);color:var(--ink);background:rgba(255,255,255,.07);padding:.12em .35em}
+.prose pre{padding:18px 20px;overflow-x:auto;background:#080b0d;box-shadow:inset 0 0 0 1px var(--line);font:14px/1.65 var(--mono);color:var(--body)}
+.prose pre code{background:none;padding:0;font:inherit;color:inherit}
+.prose blockquote{margin-left:0;margin-right:0;padding:4px 0 4px 20px;border-left:3px solid var(--hi);color:var(--ink)}
+.prose figure{margin-left:0;margin-right:0}
+.prose img{display:block;max-width:100%;height:auto}
+.prose figcaption{margin-top:10px;color:var(--soft);font-size:14px}
+.prose hr{border:0;height:1px;background:var(--line);margin-block:2em}
+.post-nav{display:grid;gap:14px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+@media(min-width:640px){.post-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.post-nav .next{grid-column:2}}
+.post-nav a{display:block;padding:14px 18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;font-weight:600;transition:color .2s,box-shadow .2s}
+.post-nav a span{display:block;margin-bottom:4px;color:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.post-nav a:hover{color:var(--hi);box-shadow:inset 0 0 0 1.5px var(--hi)}
+.post-nav .next{text-align:right}
+
 /* back to top, with a ring that fills as you scroll */
 .totop{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:20;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:#141a1e;color:var(--ink);box-shadow:0 10px 24px -10px rgba(0,0,0,.7);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
@@ -494,7 +553,7 @@ kbd{display:inline-block;min-width:28px;padding:2px 7px;background:var(--p1);box
 }
 @keyframes lockfade{0%,78%{opacity:1}100%{opacity:0}}
 @media print{
-  .top,.scene-wrap,.skip,.links,.cue,.loader,.totop,.cta,.hazard,.bgfx,.term-band{display:none !important}
+  .top,.secbar,.filters,.back,.post-nav,.scene-wrap,.skip,.links,.cue,.loader,.totop,.cta,.hazard,.bgfx,.term-band{display:none !important}
   html,body{background:#fff;color:#000}
   .band{padding:12px 0}
   .panel::before,.card::before{display:none}
